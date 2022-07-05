@@ -1,0 +1,19 @@
+{
+  "name": "express-security-headers",
+  "version": "0.1.0",
+  "description": "Lightweight Express middleware for setting security-related HTTP headers",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "jest",
+    "lint": "eslint src/"
+  },
+  "keywords": ["express", "security", "headers", "middleware", "csp", "hsts"],
+  "author": "Dominik Stocker",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "express": "^4.18.2",
+    "jest": "^29.3.1",
+    "eslint": "^8.30.0"
+  }
+}
