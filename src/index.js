@@ -1,8 +1,5 @@
-/**
- * Express security headers middleware.
- */
-
 const defaults = require('./defaults');
+const { buildHstsValue } = require('./hsts');
 
 function securityHeaders(options = {}) {
   const config = { ...defaults, ...options };
@@ -16,6 +13,9 @@ function securityHeaders(options = {}) {
     }
     if (config.xssProtection) {
       res.setHeader('X-XSS-Protection', '1; mode=block');
+    }
+    if (config.hsts) {
+      res.setHeader('Strict-Transport-Security', buildHstsValue(config));
     }
     next();
   };
