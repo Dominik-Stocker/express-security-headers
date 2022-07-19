@@ -17,6 +17,9 @@ function securityHeaders(options = {}) {
     if (config.hsts) {
       res.setHeader('Strict-Transport-Security', buildHstsValue(config));
     }
+    if (config.referrerPolicy) {
+      res.setHeader('Referrer-Policy', config.referrerPolicy);
+    }
     next();
   };
 }
