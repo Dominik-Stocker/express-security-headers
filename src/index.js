@@ -1,5 +1,6 @@
 const defaults = require('./defaults');
 const { buildHstsValue } = require('./hsts');
+const { buildCspValue } = require('./csp');
 
 function securityHeaders(options = {}) {
   const config = { ...defaults, ...options };
@@ -19,6 +20,12 @@ function securityHeaders(options = {}) {
     }
     if (config.referrerPolicy) {
       res.setHeader('Referrer-Policy', config.referrerPolicy);
+    }
+    if (config.csp) {
+      const cspValue = buildCspValue(config.csp);
+      if (cspValue) {
+        res.setHeader('Content-Security-Policy', cspValue);
+      }
     }
     next();
   };
